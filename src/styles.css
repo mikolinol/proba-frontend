@@ -1,0 +1,78 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+nav {
+  background-color: #3f51b5;
+  padding: 15px 30px;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+nav a:hover, nav a.active {
+  background-color: #303f9f;
+}
+
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: #3f51b5;
+  color: white;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.4;
+}
+
+.btn-add {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.btn-edit {
+  background-color: #AFC62A;
+  color: white;
+}
+
+.btn-delete {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.btn-open {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.btn-cancel {
+  background-color: #757575;
+  color: white;
+}
+td {
+  vertical-align: middle;
+}
+
+td button {
+  margin-right: 5px;
+}

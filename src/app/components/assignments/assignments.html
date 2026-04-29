@@ -1,0 +1,79 @@
+<div class="container">
+
+
+  <div *ngIf="!selectedAssignment">
+    <h2>Задания</h2>
+
+
+    <div class="form">
+      <input [(ngModel)]="newAssignment.name" placeholder="Название" />
+      <input [(ngModel)]="newAssignment.description" placeholder="Описание" />
+      <input [(ngModel)]="newAssignment.deadline" type="datetime-local" />
+      <button (click)="save()" class="btn-add">{{ isEditing ? 'Обновить' : 'Добавить' }}</button>
+      <button *ngIf="isEditing" (click)="reset()" class="btn-cancel">Отмена</button>
+    </div>
+
+
+    <table>
+      <thead>
+      <tr>
+        <th>Название</th>
+        <th>Дедлайн</th>
+        <th>Статус</th>
+        <th>Оценка</th>
+        <th>Действие</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let assignment of assignments">
+        <td>{{ assignment.name }}</td>
+        <td>{{ assignment.deadline }}</td>
+        <td>
+            <span [class]="'status-' + (assignment.status?.id || 1)">
+              {{ getStatusName(assignment.status) }}
+            </span>
+        </td>
+        <td>{{ assignment.grade || '-' }}</td>
+        <td>
+          <button class="btn-open" (click)="open(assignment)">Открыть</button>
+          <button class="btn-edit" (click)="edit(assignment)">EDIT</button>
+          <button class="btn-delete" (click)="delete(assignment.id)">DELETE</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <div *ngIf="selectedAssignment">
+    <button class="back" (click)="close()">← Назад</button>
+
+    <div class="assignment-detail">
+      <h2>{{ selectedAssignment.name }}</h2>
+      <p><b>Описание:</b> {{ selectedAssignment.description }}</p>
+      <p><b>Дедлайн:</b> {{ selectedAssignment.deadline }}</p>
+      <p><b>Статус:</b> {{ getStatusName(selectedAssignment.status) }}</p>
+    </div>
+
+    <div class="solution" *ngIf="getStatusName(selectedAssignment.status) === 'Не начато' || getStatusName(selectedAssignment.status) === 'Просрочено'">
+      <h3>Отправить решение</h3>
+      <textarea [(ngModel)]="solutionText" placeholder="Текст ответа..."></textarea>
+      <input type="file" accept=".pdf,.doc,.zip,.jpg,.png" />
+      <button (click)="submitSolution()">Отправить</button>
+    </div>
+
+    <div class="solution" *ngIf="getStatusName(selectedAssignment.status) === 'Отправлено'">
+      <h3>Поставить оценку</h3>
+      <input type="number" [(ngModel)]="selectedAssignment.grade" placeholder="Оценка (1-5)" min="1" max="5" />
+      <textarea [(ngModel)]="selectedAssignment.comment" placeholder="Комментарий..."></textarea>
+      <button (click)="review()">Сохранить оценку</button>
+    </div>
+
+    <div class="result" *ngIf="getStatusName(selectedAssignment.status) === 'Проверено'">
+      <h3>Результат проверки</h3>
+      <p><b>Оценка:</b> {{ selectedAssignment.grade }}</p>
+      <p><b>Комментарий:</b> {{ selectedAssignment.comment }}</p>
+    </div>
+  </div>
+
+</div>
